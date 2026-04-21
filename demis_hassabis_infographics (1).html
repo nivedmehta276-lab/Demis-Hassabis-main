@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demis Hassabis — The Complete Data Portrait</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060A15;
+  --surface: #0C1120;
+  --surface2: #111A2E;
+  --border: #1A2440;
+  --gold: #C9A227;
+  --gold-light: #E5C34A;
+  --gold-dim: #6B5410;
+  --text: #EDE8DF;
+  --text2: #9BA3AF;
+  --text3: #4A5568;
+  --coral: #E8593C;
+  --teal: #1DB888;
+  --blue: #3B8BD4;
+  --amber: #EF9F27;
+  --red: #E24B4A;
+  --green: #639922;
+  --purple: #7F77DD;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Lato', 'Helvetica Neue', sans-serif; font-size: 15px; line-height: 1.7; }
+
+/* PAGE HEADER */
+.page-header {
+  padding: 72px 64px 56px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #0C1120 0%, #060A15 60%, #0D1020 100%);
+  position: relative;
+  overflow: hidden;
+}
+.page-header::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(201,162,39,0.07) 0%, transparent 70%);
+  top: -100px; left: -100px;
+  pointer-events: none;
+}
+.page-header::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+}
+.header-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+  opacity: 0.9;
+}
+.header-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text);
+  max-width: 720px;
+  margin-bottom: 10px;
+}
+.header-title em { font-style: italic; color: var(--gold-light); }
+.header-subtitle {
+  color: var(--text2);
+  font-size: 16px;
+  max-width: 580px;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+.header-stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+.stat-item { display: flex; flex-direction: column; gap: 4px; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--gold); font-weight: 400; }
+.stat-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--text3); font-family: 'IBM Plex Mono', monospace; }
+
+/* GRID */
+.viz-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+.viz-card {
+  background: var(--surface);
+  padding: 44px 48px;
+  position: relative;
+  border-top: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+.viz-card:hover { border-top-color: var(--gold); }
+.viz-card.wide { grid-column: span 2; }
+.card-num {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--gold-dim);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+.card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 5px;
+  line-height: 1.2;
+}
+.card-subtitle { font-size: 13px; color: var(--text2); margin-bottom: 32px; line-height: 1.5; }
+.chart-wrap { position: relative; width: 100%; }
+.insight {
+  margin-top: 22px;
+  padding: 12px 16px;
+  border-left: 2px solid var(--gold);
+  background: rgba(201,162,39,0.05);
+  font-size: 12.5px;
+  color: var(--text2);
+  line-height: 1.6;
+  border-radius: 0 4px 4px 0;
+}
+.insight strong { color: var(--gold); }
+
+/* --- TIMELINE --- */
+.timeline { position: relative; padding-left: 140px; }
+.tl-spine {
+  position: absolute;
+  left: 120px; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border) 5%, var(--border) 95%, transparent);
+}
+.tl-item {
+  position: relative;
+  margin-bottom: 26px;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+.tl-year {
+  position: absolute;
+  left: -128px;
+  width: 108px;
+  text-align: right;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--gold);
+  padding-top: 3px;
+}
+.tl-dot {
+  position: absolute;
+  left: -24px;
+  top: 5px;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--gold-dim);
+  border: 1.5px solid var(--gold);
+  flex-shrink: 0;
+  z-index: 1;
+}
+.tl-dot.major {
+  width: 13px; height: 13px;
+  top: 3px;
+  left: -26px;
+  background: var(--gold);
+  box-shadow: 0 0 12px rgba(201,162,39,0.5);
+}
+.tl-content {}
+.tl-event { font-size: 14px; color: var(--text); font-weight: 700; line-height: 1.3; }
+.tl-desc { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+/* --- HEATMAP --- */
+.heatmap { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.hm-grid { display: grid; grid-template-columns: 130px repeat(3, 1fr); }
+.hm-h {
+  background: var(--surface2);
+  padding: 10px 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text2);
+  border-bottom: 1px solid var(--border);
+}
+.hm-label {
+  background: var(--surface2);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+.hm-cell {
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-bottom: 1px solid rgba(26,36,64,0.5);
+  border-right: 1px solid rgba(26,36,64,0.3);
+}
+.hm-score {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1;
+}
+.hm-tag { font-size: 9px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.6; }
+.h1 { background: rgba(26,36,64,0.3); } .h1 .hm-score { color: var(--text3); }
+.h2 { background: rgba(59,139,212,0.1); } .h2 .hm-score { color: var(--blue); }
+.h3 { background: rgba(239,159,39,0.12); } .h3 .hm-score { color: var(--amber); }
+.h4 { background: rgba(232,89,60,0.18); } .h4 .hm-score { color: var(--coral); }
+.h5 { background: rgba(226,75,74,0.25); } .h5 .hm-score { color: var(--red); }
+
+/* --- LEGEND --- */
+.legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 18px; }
+.legend-item { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text2); }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* --- NETWORK SVG --- */
+.network-wrap { overflow: hidden; border-radius: 4px; }
+
+/* --- STACK --- */
+.stack { display: flex; flex-direction: column-reverse; gap: 2px; }
+.stack-layer {
+  display: flex;
+  align-items: stretch;
+  border-radius: 4px;
+  overflow: hidden;
+  transition: transform 0.15s;
+}
+.stack-layer:hover { transform: translateX(4px); }
+.stack-num {
+  width: 52px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 20px; font-weight: 500;
+  flex-shrink: 0;
+}
+.stack-body { flex: 1; padding: 16px 22px; }
+.stack-age { font-size: 10px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; margin-bottom: 3px; opacity: 0.65; }
+.stack-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+.stack-detail { font-size: 12px; opacity: 0.7; line-height: 1.4; }
+.stack-bar { width: 4px; flex-shrink: 0; }
+.l1 { background: rgba(201,162,39,0.1); } .l1 .stack-num, .l1 .stack-name { color: var(--gold); }  .l1 .stack-bar { background: var(--gold); }
+.l2 { background: rgba(239,159,39,0.1); } .l2 .stack-num, .l2 .stack-name { color: var(--amber); } .l2 .stack-bar { background: var(--amber); }
+.l3 { background: rgba(29,184,136,0.1); } .l3 .stack-num, .l3 .stack-name { color: var(--teal); }   .l3 .stack-bar { background: var(--teal); }
+.l4 { background: rgba(59,139,212,0.1); } .l4 .stack-num, .l4 .stack-name { color: var(--blue); }  .l4 .stack-bar { background: var(--blue); }
+.l5 { background: rgba(127,119,221,0.1); } .l5 .stack-num, .l5 .stack-name { color: var(--purple); } .l5 .stack-bar { background: var(--purple); }
+.l6 { background: rgba(229,195,74,0.12); border: 1px solid rgba(229,195,74,0.3); } .l6 .stack-num, .l6 .stack-name { color: var(--gold-light); } .l6 .stack-bar { background: var(--gold-light); }
+
+/* --- DONUT --- */
+.donut-layout { display: grid; grid-template-columns: 220px 1fr; gap: 36px; align-items: center; }
+.habit-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.habit-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text2); }
+.habit-swatch { width: 11px; height: 11px; border-radius: 2px; flex-shrink: 0; }
+.habit-hrs { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gold); padding-left: 12px; }
+
+/* --- PROTEIN COMPARE --- */
+.protein-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+.pc-block { background: var(--surface2); padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; }
+.pc-num { font-family: 'Playfair Display', serif; font-size: 38px; line-height: 1; }
+.pc-label { font-size: 13px; color: var(--text2); }
+.pc-note { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1px; color: var(--text3); }
+.pc-bar { height: 6px; border-radius: 3px; margin-top: 12px; }
+
+@media(max-width: 900px) {
+  .viz-grid { grid-template-columns: 1fr; }
+  .viz-card.wide { grid-column: span 1; }
+  .header-title { font-size: 36px; }
+  .donut-layout { grid-template-columns: 1fr; }
+  .protein-compare { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="header-eyebrow">Data Portrait · 12 Infographics</div>
+  <h1 class="header-title">Demis Hassabis<br><em>From Chess Prodigy to Nobel Laureate</em></h1>
+  <p class="header-subtitle">A full data portrait of the cognitive scientist who built the world's most consequential AI laboratory. Every number, every connection, every decision — visualised.</p>
+  <div class="header-stats">
+    <div class="stat-item"><div class="stat-num">200M+</div><div class="stat-label">Proteins Decoded</div></div>
+    <div class="stat-item"><div class="stat-num">92.4</div><div class="stat-label">CASP14 GDT Score</div></div>
+    <div class="stat-item"><div class="stat-num">~$650M</div><div class="stat-label">Google Acquisition</div></div>
+    <div class="stat-item"><div class="stat-num">2024</div><div class="stat-label">Nobel Prize</div></div>
+    <div class="stat-item"><div class="stat-num">50 Yrs</div><div class="stat-label">Problem Age at Solve</div></div>
+  </div>
+</header>
+
+<div class="viz-grid">
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 1 — TIMELINE                                -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card wide">
+  <div class="card-num">Infographic 01 · Life Arc</div>
+  <h2 class="card-title">Timeline of Demis Hassabis: Chess Prodigy to Nobel Laureate</h2>
+  <p class="card-subtitle">Every phase of his career was structurally load-bearing for the one that followed — no detour was decorative.</p>
+  <div class="timeline">
+    <div class="tl-spine"></div>
+    <div class="tl-item"><div class="tl-year">1976</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">Born, North London, England</div><div class="tl-desc">Greek-Cypriot and Chinese-Singaporean heritage. Working-class family. Father runs a toy shop.</div></div></div>
+    <div class="tl-item"><div class="tl-year">1980 (age 4)</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-event">Learns chess from his father</div><div class="tl-desc">The first domain: a formal system of unbounded complexity, requiring multi-horizon thinking from age four.</div></div></div>
+    <div class="tl-item"><div class="tl-year">~1989 (age 13)</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">Achieves chess master rank</div><div class="tl-desc">One of the youngest in Britain to reach master level. Competing seriously while Kasparov reigned as World Champion.</div></div></div>
+    <div class="tl-item"><div class="tl-year">1994 (age 17)</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">Joins Bullfrog Productions — defers Cambridge</div><div class="tl-desc">Works on Theme Park as lead programmer. The game sells over 4 million copies. Learns to make AI agents feel intelligent to human observers.</div></div></div>
+    <div class="tl-item"><div class="tl-year">1994–1997</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-event">Queens' College, Cambridge — Double First in Computer Science</div><div class="tl-desc">Top academic result. Deepens mathematical foundations while retaining game-world intuitions.</div></div></div>
+    <div class="tl-item"><div class="tl-year">1998</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">Founds Elixir Studios</div><div class="tl-desc">Ambitious UK game studio. Vision: simulate complex political emergent systems in real-time.</div></div></div>
+    <div class="tl-item"><div class="tl-year">2003</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-event">Republic: The Revolution released</div><div class="tl-desc">Five years in development. Technically ambitious beyond the hardware of its era. Sells modestly (~300K copies est.). Critical lesson in scope discipline.</div></div></div>
+    <div class="tl-item"><div class="tl-year">2005</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">Elixir Studios closes · Enrolls for PhD at UCL</div><div class="tl-desc">Returns to academia. Studies cognitive neuroscience under Eleanor Maguire. Focuses on hippocampal memory and imagination.</div></div></div>
+    <div class="tl-item"><div class="tl-year">2007</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-event">PNAS paper: hippocampal patients cannot imagine future events</div><div class="tl-desc">Key finding: memory and imagination are the same neural system operating in different temporal directions. This insight will shape DeepMind's architecture.</div></div></div>
+    <div class="tl-item"><div class="tl-year">Sep 2010</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">Co-founds DeepMind Technologies, London</div><div class="tl-desc">With Shane Legg and Mustafa Suleyman. Seed funding raised. Mission: build AGI safely through neuroscience-inspired learning systems.</div></div></div>
+    <div class="tl-item"><div class="tl-year">2013</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-event">Deep Q-Network paper — Atari games at human level</div><div class="tl-desc">System learns 49 Atari games from pixel input alone. Credibility signal that cannot be dismissed. AI research world pays attention.</div></div></div>
+    <div class="tl-item"><div class="tl-year">Jan 2014</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">Google acquires DeepMind for ~£400M (~$650M)</div><div class="tl-desc">Largest acquisition of a pre-revenue AI research lab up to that point. Ethics board commitment secured. Operational independence preserved.</div></div></div>
+    <div class="tl-item"><div class="tl-year">Mar 2016</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">AlphaGo defeats Lee Sedol 4-1, Seoul</div><div class="tl-desc">Watched by ~60–200M people across Asia. A decade ahead of expert predictions. Game has ~2¹⁷⁰ possible board states.</div></div></div>
+    <div class="tl-item"><div class="tl-year">Oct 2017</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-event">AlphaGo Zero — learns from self-play only</div><div class="tl-desc">No human game data. Defeats original AlphaGo 100–0. Proves superhuman performance without human knowledge as scaffold.</div></div></div>
+    <div class="tl-item"><div class="tl-year">Nov 2020</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">AlphaFold 2 wins CASP14 with score 92.4</div><div class="tl-desc">Previous best: low 40s. Solves a 50-year grand challenge in biology. Second-best competitor scores ~42. Not a 10% improvement — a doubling.</div></div></div>
+    <div class="tl-item"><div class="tl-year">Jul 2021</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-event">AlphaFold Database launches — 200M+ proteins, free</div><div class="tl-desc">Virtually every known protein on Earth. Released free to all academic researchers. Drug discovery timelines begin to compress globally.</div></div></div>
+    <div class="tl-item"><div class="tl-year">Nov 2021</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-event">Isomorphic Labs founded</div><div class="tl-desc">DeepMind spin-out for AI drug discovery. Hassabis takes dual CEO role — a structural decision I consider a mistake.</div></div></div>
+    <div class="tl-item"><div class="tl-year">Apr 2023</div><div class="tl-dot"></div><div class="tl-content"><div class="tl-event">Google DeepMind merger with Google Brain</div><div class="tl-desc">Hassabis becomes CEO of combined entity, SVP at Alphabet. Most concentrated AI talent pool in history.</div></div></div>
+    <div class="tl-item"><div class="tl-year">Oct 2024</div><div class="tl-dot major"></div><div class="tl-content"><div class="tl-event">Nobel Prize in Chemistry — with John Jumper and David Baker</div><div class="tl-desc">First Nobel awarded primarily for work done at a private technology company. Hassabis: 49 years old. His most interesting chapter may not yet be written.</div></div></div>
+  </div>
+  <div class="insight"><strong>Key pattern:</strong> Each phase — chess, game design, neuroscience, AI research — was fully executed before the next began. This sequential depth, not breadth-spreading, is what produced the Nobel.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 2 — CASP SCORES                            -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card">
+  <div class="card-num">Infographic 02 · Scientific Breakthrough</div>
+  <h2 class="card-title">The 50-Year Problem: CASP Scores 1994–2020</h2>
+  <p class="card-subtitle">26 years of incremental progress, then AlphaFold 2 doubled the best result in human history.</p>
+  <div class="chart-wrap" style="height:420px">
+    <canvas id="chartCASP" role="img" aria-label="Horizontal bar chart of CASP protein folding competition scores from 1994 to 2020, showing AlphaFold 2's score of 92.4 dramatically exceeding all previous results. Best scores were in the 28-58 range until AlphaFold 2 achieved 92.4.">CASP scores from 1994 (28) to 2020 AlphaFold 2 (92.4).</canvas>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#3A4560"></div>Historical best (pre-DeepMind)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3B8BD4"></div>AlphaFold 1 (2018)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#C9A227"></div>AlphaFold 2 (2020)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#4A5568"></div>CASP14 second place</div>
+  </div>
+  <div class="insight"><strong>The jump at CASP14</strong> is what a genuine scientific discontinuity looks like. The previous 12 competitions improved the best score by ~2 points per cycle. AlphaFold 2 improved by 34 points in one cycle.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 3 — REVENUE & LOSS                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card">
+  <div class="card-num">Infographic 03 · Financial Model</div>
+  <h2 class="card-title">DeepMind Revenue vs Operating Loss 2016–2021</h2>
+  <p class="card-subtitle">Est. from UK Companies House filings. Revenue is largely intercompany; losses reflect research investment scale. All figures unverified estimates.</p>
+  <div class="chart-wrap" style="height:280px">
+    <canvas id="chartRevLoss" role="img" aria-label="Dual-axis chart showing DeepMind estimated revenue growing from 54M GBP in 2016 to 266M GBP in 2021, while operating losses grew from 154M to 477M GBP over the same period.">Revenue rose from ~£54M (2016) to ~£266M (2021). Losses grew from ~£154M to ~£477M.</canvas>
+  </div>
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#1DB888"></div>Revenue (£M est.)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#E24B4A"></div>Operating Loss (£M est.)</div>
+  </div>
+  <div class="insight"><strong>This is not a failing business.</strong> It is a deliberate investment model: fund the most ambitious science possible and harvest value through scientific credibility, not commercial margins. AlphaFold alone justified every pound of loss.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 4 — COMPETITIVE LANDSCAPE                  -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card wide">
+  <div class="card-num">Infographic 04 · Competitive Context</div>
+  <h2 class="card-title">AI Research Organisations: Investment vs Research Headcount (est. 2021–2022)</h2>
+  <p class="card-subtitle">Bubble size = estimated research headcount. Position = year founded vs estimated annual research investment. All figures are estimates [UNVERIFIED].</p>
+  <div class="chart-wrap" style="height:320px">
+    <canvas id="chartBubble" role="img" aria-label="Bubble chart comparing AI research organisations. DeepMind (founded 2010, ~500M USD investment, ~1000 researchers) and OpenAI (founded 2015, ~1B USD, ~375 researchers) are the largest bubbles. Anthropic, Meta AI Research, and Google Brain are also shown.">DeepMind, OpenAI, Anthropic, Meta AI Research, and Google Brain compared by founding year, annual investment, and research headcount.</canvas>
+  </div>
+  <div class="legend" style="justify-content: center; gap: 32px;">
+    <div class="legend-item"><div class="legend-dot" style="background:#C9A227; border-radius:50%; width:12px;height:12px;"></div>DeepMind</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3B8BD4; border-radius:50%;width:12px;height:12px;"></div>OpenAI</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#E8593C; border-radius:50%;width:12px;height:12px;"></div>Anthropic</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1DB888; border-radius:50%;width:12px;height:12px;"></div>Meta AI Research</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#7F77DD; border-radius:50%;width:12px;height:12px;"></div>Google Brain (pre-merger)</div>
+  </div>
+  <div class="insight"><strong>DeepMind's position within Alphabet</strong> insulated it from the venture capital market tightening of 2022–2023. Independent peers like Anthropic and Inflection faced dramatically higher cost of capital in that environment. Being inside Google was both a constraint and a shield.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 5 — PESTLE HEATMAP                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card wide">
+  <div class="card-num">Infographic 05 · External Environment</div>
+  <h2 class="card-title">PESTLE Heat Map: External Forces on DeepMind 2010–2024</h2>
+  <p class="card-subtitle">Impact score 1–5 across three time periods. 5 = defining constraint or accelerant. 1 = negligible effect.</p>
+  <div class="heatmap">
+    <div class="hm-grid">
+      <div class="hm-h">Factor</div>
+      <div class="hm-h">2010–2014<br><span style="opacity:0.5;font-size:9px">Founding era</span></div>
+      <div class="hm-h">2015–2019<br><span style="opacity:0.5;font-size:9px">AlphaGo era</span></div>
+      <div class="hm-h">2020–2024<br><span style="opacity:0.5;font-size:9px">AlphaFold era</span></div>
+
+      <div class="hm-label">⚡ Political</div>
+      <div class="hm-cell h2"><div class="hm-score">2</div><div class="hm-tag">Low</div></div>
+      <div class="hm-cell h3"><div class="hm-score">3</div><div class="hm-tag">Medium</div></div>
+      <div class="hm-cell h5"><div class="hm-score">5</div><div class="hm-tag">Critical</div></div>
+
+      <div class="hm-label">💰 Economic</div>
+      <div class="hm-cell h3"><div class="hm-score">3</div><div class="hm-tag">Medium</div></div>
+      <div class="hm-cell h3"><div class="hm-score">3</div><div class="hm-tag">Medium</div></div>
+      <div class="hm-cell h4"><div class="hm-score">4</div><div class="hm-tag">High</div></div>
+
+      <div class="hm-label">👥 Social</div>
+      <div class="hm-cell h1"><div class="hm-score">1</div><div class="hm-tag">Negligible</div></div>
+      <div class="hm-cell h3"><div class="hm-score">3</div><div class="hm-tag">Medium</div></div>
+      <div class="hm-cell h4"><div class="hm-score">4</div><div class="hm-tag">High</div></div>
+
+      <div class="hm-label">⚖️ Legal</div>
+      <div class="hm-cell h2"><div class="hm-score">2</div><div class="hm-tag">Low</div></div>
+      <div class="hm-cell h5"><div class="hm-score">5</div><div class="hm-tag">Critical</div></div>
+      <div class="hm-cell h4"><div class="hm-score">4</div><div class="hm-tag">High</div></div>
+
+      <div class="hm-label">🌿 Environmental</div>
+      <div class="hm-cell h1"><div class="hm-score">1</div><div class="hm-tag">Negligible</div></div>
+      <div class="hm-cell h2"><div class="hm-score">2</div><div class="hm-tag">Low</div></div>
+      <div class="hm-cell h3"><div class="hm-score">3</div><div class="hm-tag">Medium</div></div>
+
+      <div class="hm-label">💻 Technology</div>
+      <div class="hm-cell h5"><div class="hm-score">5</div><div class="hm-tag">Critical</div></div>
+      <div class="hm-cell h5"><div class="hm-score">5</div><div class="hm-tag">Critical</div></div>
+      <div class="hm-cell h5"><div class="hm-score">5</div><div class="hm-tag">Critical</div></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;">
+    <div class="legend-item"><div style="width:14px;height:14px;background:rgba(26,36,64,0.3);border-radius:2px;"></div> 1 — Negligible</div>
+    <div class="legend-item"><div style="width:14px;height:14px;background:rgba(59,139,212,0.2);border-radius:2px;"></div> 2 — Low</div>
+    <div class="legend-item"><div style="width:14px;height:14px;background:rgba(239,159,39,0.2);border-radius:2px;"></div> 3 — Medium</div>
+    <div class="legend-item"><div style="width:14px;height:14px;background:rgba(232,89,60,0.25);border-radius:2px;"></div> 4 — High</div>
+    <div class="legend-item"><div style="width:14px;height:14px;background:rgba(226,75,74,0.35);border-radius:2px;"></div> 5 — Critical</div>
+  </div>
+  <div class="insight"><strong>Technology is the permanent 5.</strong> The legal spike in 2015–2019 maps directly to the NHS Streams data controversy (ICO ruling 2017). The political surge in 2020–2024 reflects the global AI governance moment: Bletchley Summit (2023), EU AI Act, US executive orders, export controls.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 6 — RELATIONSHIP NETWORK                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card">
+  <div class="card-num">Infographic 06 · Intellectual Lineage</div>
+  <h2 class="card-title">Relationship Network: Key Intellectual Influences</h2>
+  <p class="card-subtitle">Node size = influence weight. Line thickness = intensity of intellectual transfer.</p>
+  <div class="network-wrap">
+    <svg viewBox="0 0 520 480" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Network diagram showing Demis Hassabis at center connected to 8 key influences including his father (chess), Eleanor Maguire, Shane Legg, Mustafa Suleyman, Geoffrey Hinton, Peter Molyneux, Richard Feynman, and John Jumper">
+      <title>Demis Hassabis Intellectual Influence Network</title>
+      <desc>Hassabis at center connected to 8 key intellectual influences across chess, neuroscience, game design, and AI research</desc>
+      <defs>
+        <radialGradient id="gCenter" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#C9A227" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#C9A227" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Glow bg -->
+      <circle cx="260" cy="240" r="90" fill="url(#gCenter)"/>
+      <!-- Connection lines (thickness = influence strength) -->
+      <!-- Father -->
+      <line x1="260" y1="240" x2="260" y2="72" stroke="#C9A227" stroke-width="3.5" stroke-opacity="0.7"/>
+      <!-- Maguire -->
+      <line x1="260" y1="240" x2="432" y2="110" stroke="#1DB888" stroke-width="2.5" stroke-opacity="0.6"/>
+      <!-- Legg -->
+      <line x1="260" y1="240" x2="460" y2="230" stroke="#3B8BD4" stroke-width="3" stroke-opacity="0.65"/>
+      <!-- Suleyman -->
+      <line x1="260" y1="240" x2="420" y2="370" stroke="#7F77DD" stroke-width="2" stroke-opacity="0.55"/>
+      <!-- Hinton -->
+      <line x1="260" y1="240" x2="260" y2="428" stroke="#3B8BD4" stroke-width="2" stroke-opacity="0.5"/>
+      <!-- Molyneux -->
+      <line x1="260" y1="240" x2="86" y2="370" stroke="#EF9F27" stroke-width="2" stroke-opacity="0.55"/>
+      <!-- Feynman -->
+      <line x1="260" y1="240" x2="56" y2="230" stroke="#E8593C" stroke-width="1.5" stroke-opacity="0.5"/>
+      <!-- Jumper -->
+      <line x1="260" y1="240" x2="88" y2="110" stroke="#1DB888" stroke-width="2.5" stroke-opacity="0.55"/>
+
+      <!-- CENTER NODE -->
+      <circle cx="260" cy="240" r="42" fill="#0E1525" stroke="#C9A227" stroke-width="2"/>
+      <circle cx="260" cy="240" r="38" fill="rgba(201,162,39,0.08)"/>
+      <text x="260" y="236" text-anchor="middle" font-family="'Playfair Display',serif" font-size="14" fill="#E5C34A" font-weight="600">Demis</text>
+      <text x="260" y="252" text-anchor="middle" font-family="'Playfair Display',serif" font-size="14" fill="#E5C34A" font-weight="600">Hassabis</text>
+
+      <!-- FATHER / CHESS -->
+      <circle cx="260" cy="58" r="30" fill="#0C1120" stroke="#C9A227" stroke-width="1.5"/>
+      <text x="260" y="53" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#C9A227" font-weight="700">Father /</text>
+      <text x="260" y="66" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#C9A227" font-weight="700">Chess</text>
+      <text x="260" y="100" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">Age 4 · Foundational</text>
+
+      <!-- MAGUIRE -->
+      <circle cx="432" cy="98" r="28" fill="#0C1120" stroke="#1DB888" stroke-width="1.5"/>
+      <text x="432" y="93" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#1DB888" font-weight="700">Eleanor</text>
+      <text x="432" y="106" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#1DB888" font-weight="700">Maguire</text>
+      <text x="432" y="138" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">UCL · PhD mentor</text>
+
+      <!-- LEGG -->
+      <circle cx="460" cy="230" r="28" fill="#0C1120" stroke="#3B8BD4" stroke-width="1.5"/>
+      <text x="460" y="225" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#3B8BD4" font-weight="700">Shane</text>
+      <text x="460" y="238" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#3B8BD4" font-weight="700">Legg</text>
+      <text x="460" y="270" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">Co-founder</text>
+
+      <!-- SULEYMAN -->
+      <circle cx="420" cy="372" r="26" fill="#0C1120" stroke="#7F77DD" stroke-width="1.5"/>
+      <text x="420" y="367" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#7F77DD" font-weight="700">Mustafa</text>
+      <text x="420" y="380" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#7F77DD" font-weight="700">Suleyman</text>
+      <text x="420" y="410" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">Co-founder</text>
+
+      <!-- HINTON -->
+      <circle cx="260" cy="442" r="28" fill="#0C1120" stroke="#3B8BD4" stroke-width="1.5"/>
+      <text x="260" y="437" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#3B8BD4" font-weight="700">Geoffrey</text>
+      <text x="260" y="450" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#3B8BD4" font-weight="700">Hinton</text>
+      <text x="260" y="474" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">Deep learning foundation</text>
+
+      <!-- MOLYNEUX -->
+      <circle cx="86" cy="372" r="26" fill="#0C1120" stroke="#EF9F27" stroke-width="1.5"/>
+      <text x="86" y="367" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#EF9F27" font-weight="700">Peter</text>
+      <text x="86" y="380" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#EF9F27" font-weight="700">Molyneux</text>
+      <text x="86" y="410" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">Bullfrog · Game AI</text>
+
+      <!-- FEYNMAN -->
+      <circle cx="56" cy="230" r="28" fill="#0C1120" stroke="#E8593C" stroke-width="1.5"/>
+      <text x="56" y="225" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#E8593C" font-weight="700">Richard</text>
+      <text x="56" y="238" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#E8593C" font-weight="700">Feynman</text>
+      <text x="56" y="270" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">First-principles thinking</text>
+
+      <!-- JUMPER -->
+      <circle cx="88" cy="98" r="26" fill="#0C1120" stroke="#1DB888" stroke-width="1.5"/>
+      <text x="88" y="93" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#1DB888" font-weight="700">John</text>
+      <text x="88" y="106" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#1DB888" font-weight="700">Jumper</text>
+      <text x="88" y="136" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">AlphaFold 2 lead</text>
+    </svg>
+  </div>
+  <div class="insight"><strong>The diversity of sources</strong> — from a chess-teaching toy-shop owner to a hippocampal neuroscientist to a British game designer — is not incidental. It is the precise combination that no single domain could have produced.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 7 — RESEARCH PIPELINE FLOW                 -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card">
+  <div class="card-num">Infographic 07 · Research Architecture</div>
+  <h2 class="card-title">Problem-to-Solution: DeepMind's Research Pipeline</h2>
+  <p class="card-subtitle">How the same foundational toolkit was channelled into sequentially more consequential problem domains.</p>
+  <svg viewBox="0 0 500 480" width="100%" role="img" aria-label="Sankey-style flow diagram showing how inputs (reinforcement learning, neuroscience, game design, evolutionary data) flow through systems (AlphaGo, AlphaFold) to outputs (Go mastery, 200M structures, drug discovery, Nobel Prize)">
+    <title>DeepMind Research Pipeline</title>
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#4A5568" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </marker>
+    </defs>
+
+    <!-- COLUMN HEADERS -->
+    <text x="70" y="22" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#4A5568" letter-spacing="2">INPUTS</text>
+    <text x="255" y="22" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#4A5568" letter-spacing="2">SYSTEMS</text>
+    <text x="435" y="22" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#4A5568" letter-spacing="2">OUTPUTS</text>
+
+    <!-- DIVIDER LINES -->
+    <line x1="155" y1="30" x2="155" y2="470" stroke="#1A2440" stroke-width="0.5" stroke-dasharray="3,4"/>
+    <line x1="340" y1="30" x2="340" y2="470" stroke="#1A2440" stroke-width="0.5" stroke-dasharray="3,4"/>
+
+    <!-- INPUT BOXES -->
+    <rect x="12" y="50" width="116" height="46" rx="4" fill="rgba(59,139,212,0.1)" stroke="#3B8BD4" stroke-width="1"/>
+    <text x="70" y="68" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#3B8BD4" font-weight="700">Reinforcement</text>
+    <text x="70" y="82" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#3B8BD4" font-weight="700">Learning</text>
+
+    <rect x="12" y="118" width="116" height="46" rx="4" fill="rgba(29,184,136,0.1)" stroke="#1DB888" stroke-width="1"/>
+    <text x="70" y="136" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#1DB888" font-weight="700">Neuroscience</text>
+    <text x="70" y="150" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#1DB888" font-weight="700">of Memory</text>
+
+    <rect x="12" y="186" width="116" height="46" rx="4" fill="rgba(239,159,39,0.1)" stroke="#EF9F27" stroke-width="1"/>
+    <text x="70" y="204" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#EF9F27" font-weight="700">Game Design</text>
+    <text x="70" y="218" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#EF9F27" font-weight="700">& Agent AI</text>
+
+    <rect x="12" y="254" width="116" height="46" rx="4" fill="rgba(127,119,221,0.1)" stroke="#7F77DD" stroke-width="1"/>
+    <text x="70" y="272" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#7F77DD" font-weight="700">Evolutionary</text>
+    <text x="70" y="286" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#7F77DD" font-weight="700">Biology Data</text>
+
+    <!-- SYSTEM BOXES -->
+    <rect x="175" y="68" width="140" height="70" rx="4" fill="rgba(59,139,212,0.08)" stroke="#3B8BD4" stroke-width="1.5"/>
+    <text x="245" y="88" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#3B8BD4" font-weight="700">AlphaGo /</text>
+    <text x="245" y="103" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#3B8BD4" font-weight="700">AlphaGo Zero</text>
+    <text x="245" y="126" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#4A5568">2015 – 2017</text>
+
+    <rect x="175" y="192" width="140" height="120" rx="4" fill="rgba(201,162,39,0.08)" stroke="#C9A227" stroke-width="2"/>
+    <text x="245" y="218" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#C9A227" font-weight="700">AlphaFold</text>
+    <text x="245" y="233" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#C9A227" font-weight="700">1 &amp; 2</text>
+    <text x="245" y="256" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#4A5568">2018 – 2020</text>
+    <rect x="197" y="268" width="96" height="20" rx="3" fill="rgba(201,162,39,0.2)"/>
+    <text x="245" y="282" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#E5C34A" font-weight="700">Nobel Prize</text>
+
+    <!-- OUTPUT BOXES -->
+    <rect x="360" y="50" width="128" height="50" rx="4" fill="rgba(59,139,212,0.1)" stroke="#3B8BD4" stroke-width="1"/>
+    <text x="424" y="69" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#3B8BD4" font-weight="700">Go Mastery</text>
+    <text x="424" y="84" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">Superhuman level</text>
+
+    <rect x="360" y="160" width="128" height="56" rx="4" fill="rgba(201,162,39,0.1)" stroke="#C9A227" stroke-width="1.5"/>
+    <text x="424" y="180" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#C9A227" font-weight="700">200M+</text>
+    <text x="424" y="195" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#C9A227" font-weight="700">Structures</text>
+    <text x="424" y="210" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">Free, public</text>
+
+    <rect x="360" y="270" width="128" height="50" rx="4" fill="rgba(29,184,136,0.1)" stroke="#1DB888" stroke-width="1"/>
+    <text x="424" y="289" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#1DB888" font-weight="700">Drug Discovery</text>
+    <text x="424" y="304" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">Isomorphic Labs</text>
+
+    <rect x="360" y="374" width="128" height="44" rx="4" fill="rgba(229,195,74,0.12)" stroke="#E5C34A" stroke-width="1.5"/>
+    <text x="424" y="393" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#E5C34A" font-weight="700">Nobel Prize</text>
+    <text x="424" y="408" text-anchor="middle" font-family="'Lato',sans-serif" font-size="10" fill="#4A5568">Chemistry 2024</text>
+
+    <!-- CONNECTIONS: Inputs → Systems -->
+    <path d="M128 73 Q155 73 175 103" fill="none" stroke="#3B8BD4" stroke-width="2" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+    <path d="M128 141 Q155 141 175 200" fill="none" stroke="#1DB888" stroke-width="2" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+    <path d="M128 209 Q155 209 175 230" fill="none" stroke="#EF9F27" stroke-width="2" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+    <path d="M128 277 Q155 277 175 260" fill="none" stroke="#7F77DD" stroke-width="2" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+    <path d="M128 73 Q160 73 160 160 Q160 215 175 218" fill="none" stroke="#3B8BD4" stroke-width="1" stroke-opacity="0.3" marker-end="url(#arr2)"/>
+
+    <!-- CONNECTIONS: Systems → Outputs -->
+    <path d="M315 103 Q340 103 360 75" fill="none" stroke="#3B8BD4" stroke-width="2" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+    <path d="M315 245 Q340 245 360 188" fill="none" stroke="#C9A227" stroke-width="2.5" stroke-opacity="0.6" marker-end="url(#arr2)"/>
+    <path d="M315 265 Q340 265 360 295" fill="none" stroke="#1DB888" stroke-width="2" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+    <path d="M315 278 Q338 278 338 396 Q338 396 360 396" fill="none" stroke="#E5C34A" stroke-width="1.5" stroke-opacity="0.5" marker-end="url(#arr2)"/>
+  </svg>
+  <div class="insight"><strong>Same intellectual toolkit, different domains.</strong> The reinforcement learning that made AlphaGo work is the same paradigm that made AlphaFold's end-to-end differentiable structure prediction possible. The neuroscience informed both architectures.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 8 — PROTEIN DATA BEFORE/AFTER              -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card">
+  <div class="card-num">Infographic 08 · Scientific Scale</div>
+  <h2 class="card-title">Protein Structure Data: Before and After AlphaFold</h2>
+  <p class="card-subtitle">50 years of experimental science vs. two years of AI prediction. Logarithmic scale required.</p>
+  <div class="protein-compare">
+    <div class="pc-block">
+      <div class="pc-note">PROTEIN DATA BANK · 1971–2020</div>
+      <div class="pc-num" style="color: var(--text2)">170,000</div>
+      <div class="pc-label">Experimentally determined structures</div>
+      <div class="pc-note">~50 years · crystallography + cryo-EM · months per structure</div>
+      <div class="pc-bar" style="background: var(--text3); width: 0.085%;"></div>
+    </div>
+    <div class="pc-block">
+      <div class="pc-note">ALPHAFOLD DATABASE · 2021–2022</div>
+      <div class="pc-num" style="color: var(--gold-light)">200,000,000+</div>
+      <div class="pc-label">AI-predicted structures (virtually every known protein)</div>
+      <div class="pc-note">~2 years · minutes per structure · free to all researchers</div>
+      <div class="pc-bar" style="background: var(--gold); width: 100%;"></div>
+    </div>
+  </div>
+  <div class="chart-wrap" style="height:180px">
+    <canvas id="chartProtein" role="img" aria-label="Logarithmic bar chart comparing protein structure counts. PDB 2020: 170,000 structures. AlphaFold DB 2022: 200 million structures. The AlphaFold bar is dramatically taller, representing a 1,176-fold increase.">Protein Data Bank (170,000) vs AlphaFold Database (200,000,000+) on logarithmic scale.</canvas>
+  </div>
+  <div class="insight"><strong>The scale is almost incomprehensible in prose.</strong> AlphaFold produced more structural data in ~two years than all experimental science had produced in five decades. Logarithmic scale is necessary simply to show both bars on the same chart.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 9 — WORK HABIT BREAKDOWN                   -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card">
+  <div class="card-num">Infographic 09 · Work Architecture</div>
+  <h2 class="card-title">Work Habit Breakdown: Estimated Weekly Hour Allocation</h2>
+  <p class="card-subtitle">Constructed from documented interview sources. Estimates only — the notable element is deliberate allocation of time to intellectual maintenance.</p>
+  <div class="donut-layout">
+    <div class="chart-wrap" style="height:220px">
+      <canvas id="chartDonut" role="img" aria-label="Donut chart of Hassabis's estimated weekly hour allocation: Deep research 20h, Leadership 20h, Family 20h, Admin/other 10h, Intellectual maintenance 6h, Public/policy 6h. Total approximately 82 hours per week.">Weekly hours: Research 20, Leadership 20, Family 20, Admin 10, Intellectual maintenance 6, Public/policy 6.</canvas>
+    </div>
+    <ul class="habit-list">
+      <li class="habit-item"><div class="habit-swatch" style="background:#C9A227"></div> Deep research engagement <span class="habit-hrs">20h</span></li>
+      <li class="habit-item"><div class="habit-swatch" style="background:#3B8BD4"></div> Leadership & management <span class="habit-hrs">20h</span></li>
+      <li class="habit-item"><div class="habit-swatch" style="background:#7F77DD"></div> Family & personal time <span class="habit-hrs">20h</span></li>
+      <li class="habit-item"><div class="habit-swatch" style="background:#4A5568"></div> Admin & communications <span class="habit-hrs">10h</span></li>
+      <li class="habit-item"><div class="habit-swatch" style="background:#1DB888"></div> Int. maintenance (chess, reading) <span class="habit-hrs">6h</span></li>
+      <li class="habit-item"><div class="habit-swatch" style="background:#E8593C"></div> Public comms & policy <span class="habit-hrs">6h</span></li>
+      <li class="habit-item" style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px;"><div class="habit-swatch" style="background:transparent;border:1px solid var(--text3)"></div> <em>Est. weekly total</em> <span class="habit-hrs">~82h</span></li>
+    </ul>
+  </div>
+  <div class="insight"><strong>The unusual element:</strong> Six hours per week on intellectual maintenance — chess, reading, games — treated as cognitive infrastructure, not leisure. Most senior executives at his level have eliminated this category entirely. He has protected it.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 10 — CAREER VS SCIENTIFIC OUTPUT           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card wide">
+  <div class="card-num">Infographic 10 · Personal Performance Correlation</div>
+  <h2 class="card-title">Career Stability vs Scientific Output: A 25-Year Correlation</h2>
+  <p class="card-subtitle">Indexed 0–10. Scientific output peaks during periods of institutional stability — not maximum entrepreneurial risk. The PhD period is the most counterintuitive data point.</p>
+  <div class="chart-wrap" style="height:300px">
+    <canvas id="chartCareer" role="img" aria-label="Dual line chart from 2000 to 2024. Professional stability (blue line) was low during Elixir era (2000-2005), rose sharply after the Google acquisition in 2014, and peaked at 10 after AlphaFold. Scientific impact (gold line) was low until ~2012, spiked dramatically in 2016 (AlphaGo) and again in 2020 (AlphaFold).">Professional stability and scientific impact indexed 0-10 from 2000 to 2024.</canvas>
+  </div>
+  <div class="legend" style="justify-content:center; gap:32px;">
+    <div class="legend-item"><div class="legend-dot" style="background:#3B8BD4"></div> Professional / institutional stability (indexed 0–10)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#C9A227"></div> Scientific impact score (indexed 0–10, peak = AlphaFold 2)</div>
+  </div>
+  <div class="insight"><strong>Counterintuitive finding:</strong> Scientific output peaked not during the highest-risk period (Elixir Studios founding, 1998–2003) but during the most institutionally stable period (DeepMind post-Google acquisition, 2014–2020). Resources, stability, and ambition together — not risk alone — produce the greatest science.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 11 — DECISION TREE                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card wide">
+  <div class="card-num">Infographic 11 · Alternative Paths</div>
+  <h2 class="card-title">Decision Tree: What If DeepMind Had Chosen Differently in 2016?</h2>
+  <p class="card-subtitle">After AlphaGo's victory in March 2016, three credible strategic paths were available. One led to a Nobel Prize.</p>
+  <svg viewBox="0 0 680 380" width="100%" role="img" aria-label="Decision tree showing three paths from Post-AlphaGo 2016 strategic choice. Path A (Protein Folding) leads to Nobel Prize. Path B (NLP/Language Models) leads to LLM competition. Path C (Google Product Integration) leads to revenue but culture risk.">
+    <title>DeepMind 2016 Strategic Decision Tree</title>
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#4A5568" stroke-width="1.5"/>
+      </marker>
+      <marker id="arr3g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M2 1L8 5L2 9" fill="none" stroke="#C9A227" stroke-width="1.5"/>
+      </marker>
+    </defs>
+
+    <!-- ROOT NODE -->
+    <rect x="230" y="20" width="220" height="54" rx="6" fill="rgba(26,36,64,0.8)" stroke="#3B8BD4" stroke-width="1.5"/>
+    <text x="340" y="42" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#9BA3AF" font-weight="700">Post-AlphaGo 2016</text>
+    <text x="340" y="59" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#4A5568">Strategic application choice</text>
+
+    <!-- ROOT TO BRANCHES -->
+    <path d="M280 74 L130 160" fill="none" stroke="#1A2440" stroke-width="1.5" marker-end="url(#arr3)"/>
+    <path d="M340 74 L340 160" fill="none" stroke="#1A2440" stroke-width="1.5" marker-end="url(#arr3)"/>
+    <path d="M400 74 L550 160" fill="none" stroke="#1A2440" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+    <!-- PROBABILITY LABELS ON BRANCHES -->
+    <text x="195" y="122" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#C9A227">CHOSEN PATH</text>
+    <text x="370" y="122" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#4A5568">P(commercial) ~50%</text>
+    <text x="492" y="122" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#4A5568">P(revenue) ~75%</text>
+
+    <!-- BRANCH A — PROTEIN FOLDING (ACTUAL) -->
+    <rect x="30" y="162" width="200" height="66" rx="6" fill="rgba(201,162,39,0.1)" stroke="#C9A227" stroke-width="2"/>
+    <text x="130" y="184" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#C9A227" font-weight="700">A. Protein Folding</text>
+    <text x="130" y="200" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#9BA3AF">4-year research programme</text>
+    <text x="130" y="216" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#C9A227">P(Nobel) estimated ~20%</text>
+
+    <!-- BRANCH B — NLP -->
+    <rect x="240" y="162" width="200" height="66" rx="6" fill="rgba(26,36,64,0.6)" stroke="#3A4560" stroke-width="1.5"/>
+    <text x="340" y="184" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#9BA3AF" font-weight="700">B. NLP / Language Models</text>
+    <text x="340" y="200" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#4A5568">Race with OpenAI (2018–)</text>
+    <text x="340" y="216" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#4A5568">Higher competition risk</text>
+
+    <!-- BRANCH C — PRODUCT INTEGRATION -->
+    <rect x="450" y="162" width="200" height="66" rx="6" fill="rgba(26,36,64,0.6)" stroke="#3A4560" stroke-width="1.5"/>
+    <text x="550" y="184" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#9BA3AF" font-weight="700">C. Google Product Work</text>
+    <text x="550" y="200" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#4A5568">Direct commercial value</text>
+    <text x="550" y="216" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="9" fill="#4A5568">Talent retention risk</text>
+
+    <!-- OUTCOME ARROWS -->
+    <path d="M130 228 L130 298" fill="none" stroke="#C9A227" stroke-width="2" marker-end="url(#arr3g)"/>
+    <path d="M340 228 L340 298" fill="none" stroke="#3A4560" stroke-width="1.5" marker-end="url(#arr3)"/>
+    <path d="M550 228 L550 298" fill="none" stroke="#3A4560" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+    <!-- OUTCOME BOXES -->
+    <rect x="30" y="300" width="200" height="60" rx="6" fill="rgba(229,195,74,0.12)" stroke="#E5C34A" stroke-width="2"/>
+    <text x="130" y="322" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#E5C34A" font-weight="700">Nobel Prize (2024)</text>
+    <text x="130" y="338" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#9BA3AF">200M+ proteins · AlphaFold DB</text>
+    <text x="130" y="354" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#9BA3AF">Drug discovery revolution</text>
+
+    <rect x="240" y="300" width="200" height="60" rx="6" fill="rgba(26,36,64,0.6)" stroke="#3A4560" stroke-width="1"/>
+    <text x="340" y="322" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#4A5568" font-weight="700">LLM Market Competition</text>
+    <text x="340" y="338" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#4A5568">Potential commercial scale</text>
+    <text x="340" y="354" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#4A5568">vs OpenAI / Anthropic rivalry</text>
+
+    <rect x="450" y="300" width="200" height="60" rx="6" fill="rgba(26,36,64,0.6)" stroke="#3A4560" stroke-width="1"/>
+    <text x="550" y="322" text-anchor="middle" font-family="'Lato',sans-serif" font-size="12" fill="#4A5568" font-weight="700">Revenue + Culture Risk</text>
+    <text x="550" y="338" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#4A5568">Google dependency deepens</text>
+    <text x="550" y="354" text-anchor="middle" font-family="'Lato',sans-serif" font-size="11" fill="#4A5568">Research talent likely exits</text>
+  </svg>
+  <div class="insight"><strong>The path to Nobel was not the most commercially obvious choice.</strong> At 25% estimated probability of a transformative result, it required institutional courage to commit fully. What made it strategically correct was that a decisive win here was simultaneously scientifically transformative and institutionally unassailable — no one could dismiss an organisation that solved a 50-year problem.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- INFOGRAPHIC 12 — INTELLIGENCE STACK                    -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div class="viz-card wide">
+  <div class="card-num">Infographic 12 · Developmental Architecture</div>
+  <h2 class="card-title">The Intelligence Stack: How Each Phase Built the Next</h2>
+  <p class="card-subtitle">No layer is decorative. Each is structurally load-bearing for the one above it. Remove any layer and the Nobel Prize result does not occur.</p>
+  <div class="stack">
+    <div class="stack-layer l1">
+      <div class="stack-num">1</div>
+      <div class="stack-body">
+        <div class="stack-age">AGE 4 – 13 · FOUNDATION</div>
+        <div class="stack-name">Chess Pattern Recognition</div>
+        <div class="stack-detail">Formal system with bounded rules and unbounded complexity. Trains multi-horizon thinking, pattern library storage, and comfort with ambiguity under time pressure. This is structurally identical to the reasoning pattern required of a general AI system.</div>
+      </div>
+      <div class="stack-bar"></div>
+    </div>
+    <div class="stack-layer l2">
+      <div class="stack-num">2</div>
+      <div class="stack-body">
+        <div class="stack-age">AGE 17 – 28 · APPLIED INTELLIGENCE</div>
+        <div class="stack-name">Game Design &amp; Agent AI (Bullfrog / Elixir Studios)</div>
+        <div class="stack-detail">Forces thinking about intelligence from the outside in — what does intelligence look like to an observer, not just what it is internally. Non-player character AI at Bullfrog is the earliest version of the behavioural benchmark he will later apply to entire domains. Elixir's failure teaches scope discipline.</div>
+      </div>
+      <div class="stack-bar"></div>
+    </div>
+    <div class="stack-layer l3">
+      <div class="stack-num">3</div>
+      <div class="stack-body">
+        <div class="stack-age">AGE 29 – 33 · BIOLOGICAL MECHANISM</div>
+        <div class="stack-name">Cognitive Neuroscience PhD (UCL, Maguire lab)</div>
+        <div class="stack-detail">Provides the scientific framework that distinguishes his AI approach from contemporaries. Key finding: memory and imagination are the same neural system. This insight directly shapes how DeepMind designs learning systems that generalise rather than merely memorise. Gives him the vocabulary to describe what intelligence actually does at the mechanistic level.</div>
+      </div>
+      <div class="stack-bar"></div>
+    </div>
+    <div class="stack-layer l4">
+      <div class="stack-num">4</div>
+      <div class="stack-body">
+        <div class="stack-age">AGE 34 – 40 · PROOF OF CONCEPT</div>
+        <div class="stack-name">General Reinforcement Learning (DeepMind founding phase)</div>
+        <div class="stack-detail">Combines all three previous layers: the chess player's domain intuition, the game designer's behavioural benchmarks, and the neuroscientist's mechanistic theory. AlphaGo and AlphaGo Zero demonstrate that general-purpose learning from experience is achievable and can produce superhuman results in complex domains without domain-specific knowledge as a scaffold.</div>
+      </div>
+      <div class="stack-bar"></div>
+    </div>
+    <div class="stack-layer l5">
+      <div class="stack-num">5</div>
+      <div class="stack-body">
+        <div class="stack-age">AGE 40 – 47 · SCIENTIFIC APPLICATION</div>
+        <div class="stack-name">Scientific AI Applications — AlphaFold 1 &amp; 2</div>
+        <div class="stack-detail">Transfers the general learning paradigm into a domain with a 50-year history of measurement (CASP) and a global scientific community waiting for the result. The evoformer transformer architecture applies the same attention mechanism that proved decisive in language models to protein sequence-structure relationships. CASP14 score: 92.4/100.</div>
+      </div>
+      <div class="stack-bar"></div>
+    </div>
+    <div class="stack-layer l6">
+      <div class="stack-num">6</div>
+      <div class="stack-body">
+        <div class="stack-age">AGE 47 – PRESENT · CURRENT MISSION</div>
+        <div class="stack-name">AGI Development &amp; AI Safety — Google DeepMind</div>
+        <div class="stack-detail">Uses all five preceding layers to lead the world's largest concentration of frontier AI research. The mission — build AGI safely and use it to accelerate scientific discovery — is the same mission that motivated founding DeepMind in 2010. The Nobel Prize has canonised the scientific legacy while the most consequential chapter remains ahead. His most important work is probably not finished.</div>
+      </div>
+      <div class="stack-bar"></div>
+    </div>
+  </div>
+  <div class="insight"><strong>The architectural lesson:</strong> Most great builders specialise early and go deep, or pivot radically and leave prior domains behind. Hassabis ran sequential threads that remained in continuous dialogue with each other. The synthesis — not any single thread — produced the Nobel Prize result. This is a career design that no business school curriculum teaches explicitly, and no standard career framework predicts.</div>
+</div>
+
+</div><!-- end viz-grid -->
+
+<footer style="padding:40px 64px;border-top:1px solid var(--border);background:var(--surface);text-align:center;">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:8px;">Data Portrait</div>
+  <div style="font-family:'Playfair Display',serif;font-size:18px;color:var(--text2);">Demis Hassabis · 1976 – Present</div>
+  <div style="font-size:12px;color:var(--text3);margin-top:8px;">All financial figures are estimates based on available Companies House filings and public reporting. Items marked [UNVERIFIED] in the source article should be confirmed before publication.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+window.addEventListener('load', function() {
+Chart.defaults.color = '#9BA3AF';
+Chart.defaults.borderColor = '#1C2740';
+Chart.defaults.font.family = "'Lato', 'Helvetica Neue', sans-serif";
+Chart.defaults.font.size = 12;
+
+/* ── CHART 2: CASP SCORES ── */
+new Chart(document.getElementById('chartCASP'), {
+  type: 'bar',
+  data: {
+    labels: [
+      'CASP1 Best (1994)','CASP2 Best (1996)','CASP3 Best (1998)','CASP4 Best (2000)',
+      'CASP5 Best (2002)','CASP6 Best (2004)','CASP7 Best (2006)','CASP8 Best (2008)',
+      'CASP9 Best (2010)','CASP10 Best (2012)','CASP11 Best (2014)','CASP12 Best (2016)',
+      'CASP14: 2nd place (2020)','AlphaFold 1 — CASP13 (2018)','AlphaFold 2 — CASP14 (2020)'
+    ],
+    datasets: [{
+      label: 'GDT Score',
+      data: [28, 30, 32, 35, 37, 38, 40, 42, 43, 45, 46, 50, 42, 58, 92.4],
+      backgroundColor: [
+        '#2A3450','#2A3450','#2A3450','#2A3450','#2A3450','#2A3450',
+        '#2A3450','#2A3450','#2A3450','#2A3450','#2A3450','#2A3450',
+        '#4A5568','#3B8BD4','#C9A227'
+      ],
+      borderColor: [
+        '#3A4560','#3A4560','#3A4560','#3A4560','#3A4560','#3A4560',
+        '#3A4560','#3A4560','#3A4560','#3A4560','#3A4560','#3A4560',
+        '#606878','#4B9BE4','#D9B237'
+      ],
+      borderWidth: 1,
+      borderRadius: 2
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` GDT Score: ${ctx.raw}`
+        }
+      }
+    },
+    scales: {
+      x: {
+        min: 0, max: 100,
+        grid: { color: '#1C2740' },
+        ticks: { color: '#4A5568' },
+        title: { display: true, text: 'GDT Score (0–100). ≥90 = experimental accuracy equivalent.', color: '#4A5568', font: { size: 11 } }
+      },
+      y: {
+        grid: { display: false },
+        ticks: { color: '#6B7280', font: { size: 11 } }
+      }
+    }
+  }
+});
+
+/* ── CHART 3: REVENUE & LOSS ── */
+new Chart(document.getElementById('chartRevLoss'), {
+  type: 'bar',
+  data: {
+    labels: ['2016','2017','2018','2019','2020','2021'],
+    datasets: [
+      {
+        label: 'Revenue (£M est.)',
+        data: [54, 75, 100, 125, 150, 266],
+        backgroundColor: 'rgba(29,184,136,0.75)',
+        borderColor: '#1DB888',
+        borderWidth: 1,
+        borderRadius: 2
+      },
+      {
+        label: 'Operating Loss (£M est.)',
+        data: [154, 200, 281, 320, 390, 477],
+        backgroundColor: 'rgba(226,75,74,0.6)',
+        borderColor: '#E24B4A',
+        borderWidth: 1,
+        borderRadius: 2
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: {
+        grid: { color: '#1C2740' },
+        ticks: {
+          color: '#4A5568',
+          callback: v => '£' + v + 'M'
+        }
+      },
+      x: { grid: { display: false }, ticks: { color: '#6B7280' } }
+    }
+  }
+});
+
+/* ── CHART 4: COMPETITIVE BUBBLE ── */
+new Chart(document.getElementById('chartBubble'), {
+  type: 'bubble',
+  data: {
+    datasets: [
+      {
+        label: 'DeepMind',
+        data: [{ x: 2010, y: 500, r: 22 }],
+        backgroundColor: 'rgba(201,162,39,0.35)',
+        borderColor: '#C9A227',
+        borderWidth: 2
+      },
+      {
+        label: 'OpenAI',
+        data: [{ x: 2015, y: 1000, r: 16 }],
+        backgroundColor: 'rgba(59,139,212,0.35)',
+        borderColor: '#3B8BD4',
+        borderWidth: 2
+      },
+      {
+        label: 'Anthropic',
+        data: [{ x: 2021, y: 700, r: 11 }],
+        backgroundColor: 'rgba(232,89,60,0.35)',
+        borderColor: '#E8593C',
+        borderWidth: 2
+      },
+      {
+        label: 'Meta AI Research',
+        data: [{ x: 2013, y: 450, r: 18 }],
+        backgroundColor: 'rgba(29,184,136,0.3)',
+        borderColor: '#1DB888',
+        borderWidth: 2
+      },
+      {
+        label: 'Google Brain (pre-merger)',
+        data: [{ x: 2011, y: 400, r: 17 }],
+        backgroundColor: 'rgba(127,119,221,0.3)',
+        borderColor: '#7F77DD',
+        borderWidth: 2
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => `${ctx.dataset.label} — Est. $${ctx.raw.y}M annual investment`
+        }
+      }
+    },
+    scales: {
+      x: {
+        min: 2007, max: 2024,
+        grid: { color: '#1C2740' },
+        ticks: { color: '#4A5568', stepSize: 1 },
+        title: { display: true, text: 'Year founded', color: '#4A5568', font: { size: 11 } }
+      },
+      y: {
+        min: 0, max: 1200,
+        grid: { color: '#1C2740' },
+        ticks: { color: '#4A5568', callback: v => '$' + v + 'M' },
+        title: { display: true, text: 'Est. annual research investment (USD)', color: '#4A5568', font: { size: 11 } }
+      }
+    }
+  }
+});
+
+/* ── CHART 8: PROTEIN DATA ── */
+new Chart(document.getElementById('chartProtein'), {
+  type: 'bar',
+  data: {
+    labels: ['PDB (50 Years of Science, 2020)', 'AlphaFold DB (2 Years, 2022)'],
+    datasets: [{
+      label: 'Number of protein structures',
+      data: [170000, 200000000],
+      backgroundColor: ['rgba(74,85,104,0.6)', 'rgba(201,162,39,0.6)'],
+      borderColor: ['#606878', '#C9A227'],
+      borderWidth: 1.5,
+      borderRadius: 3
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ${ctx.raw.toLocaleString()} structures`
+        }
+      }
+    },
+    scales: {
+      y: {
+        type: 'logarithmic',
+        grid: { color: '#1C2740' },
+        ticks: {
+          color: '#4A5568',
+          callback: function(v) {
+            var n = Number(v);
+            if (n >= 190000000) return '200M+';
+            if (n >= 90000000) return '100M';
+            if (n >= 9000000) return '10M';
+            if (n >= 900000) return '1M';
+            if (n >= 90000) return '100K';
+            if (n >= 9000) return '10K';
+            if (n >= 900) return '1K';
+            return '';
+          }
+        },
+        title: { display: true, text: 'Structures (log scale)', color: '#4A5568', font: { size: 11 } }
+      },
+      x: { grid: { display: false }, ticks: { color: '#6B7280' } }
+    }
+  }
+});
+
+/* ── CHART 9: WORK HABITS DONUT ── */
+new Chart(document.getElementById('chartDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Deep research', 'Leadership', 'Family', 'Admin/other', 'Int. maintenance', 'Public/policy'],
+    datasets: [{
+      data: [20, 20, 20, 10, 6, 6],
+      backgroundColor: [
+        '#C9A227', '#3B8BD4', '#7F77DD', '#2A3450', '#1DB888', '#E8593C'
+      ],
+      borderColor: '#0C1120',
+      borderWidth: 3,
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: '65%',
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => ` ${ctx.label}: ${ctx.raw}h/week (est.)`
+        }
+      }
+    }
+  }
+});
+
+/* ── CHART 10: CAREER VS OUTPUT ── */
+new Chart(document.getElementById('chartCareer'), {
+  type: 'line',
+  data: {
+    labels: ['2000','2003','2005','2007','2009','2011','2014','2016','2018','2020','2022','2024'],
+    datasets: [
+      {
+        label: 'Professional stability (0–10)',
+        data: [5, 4, 2, 5, 7, 8, 9, 9, 9, 10, 9, 10],
+        borderColor: '#3B8BD4',
+        backgroundColor: 'rgba(59,139,212,0.08)',
+        borderWidth: 2,
+        pointBackgroundColor: '#3B8BD4',
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        tension: 0.4,
+        fill: true
+      },
+      {
+        label: 'Scientific impact (0–10)',
+        data: [1, 2, 2, 4, 4, 5, 6, 8, 7, 10, 9, 10],
+        borderColor: '#C9A227',
+        backgroundColor: 'rgba(201,162,39,0.07)',
+        borderWidth: 2.5,
+        pointBackgroundColor: '#C9A227',
+        pointRadius: 4,
+        pointHoverRadius: 6,
+        tension: 0.4,
+        fill: true
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      y: {
+        min: 0, max: 10,
+        grid: { color: '#1C2740' },
+        ticks: { color: '#4A5568', stepSize: 2 }
+      },
+      x: { grid: { color: '#1A2030' }, ticks: { color: '#6B7280' } }
+    }
+  }
+});
+
+/* ── KEY YEAR LABELS ON TIMELINE (visual reference only in text) ── */
+/* Elixir closure annotation on chart 10 */
+}); // end window.onload
+</script>
+</body>
+</html>
